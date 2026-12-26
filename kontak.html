@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OJAN Store | Kontak</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html">OJAN<span>Store.</span></a>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="produk.html">Produk</a>
+      <a class="active" href="kontak.html">Kontak</a>
+    </nav>
+  </header>
+
+  <main class="page-main contact-main">
+    <section class="page-title">
+      <p class="eyebrow">KAMI SIAP MEMBANTU</p>
+      <h1>Hubungi Kami</h1>
+      <p>Ada pertanyaan tentang produk? Kirim pesan melalui formulir berikut.</p>
+    </section>
+
+    <section class="contact-layout">
+      <div class="contact-info">
+        <h2>Kontak OJAN Store</h2>
+        <p>Silakan hubungi kami untuk informasi produk, ketersediaan barang, dan pemesanan.</p>
+        <div class="contact-line"><span>✉</span><div><strong>Email</strong><p>bangozanbangozan@gmail.com</p></div></div>
+        <div class="contact-line"><span>☎</span><div><strong>Telepon</strong><p>082227196190</p></div></div>
+        <div class="contact-line"><span>⌖</span><div><strong>Alamat</strong><p>Indonesia</p></div></div>
+        <p class="note">*Ganti email, nomor telepon, dan alamat di atas dengan informasi tokomu.</p>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <label for="nama">Nama</label>
+        <input id="nama" name="nama" type="text" placeholder="Masukkan nama" required>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="nama@email.com" required>
+        <label for="pesan">Pesan</label>
+        <textarea id="pesan" name="pesan" rows="5" placeholder="Tulis pesan kamu..." required></textarea>
+        <button class="btn" type="submit">Kirim Pesan</button>
+        <p id="formMessage" class="form-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer><p>© 2026 <strong>OJAN Store</strong>. Semua hak dilindungi.</p></footer>
+</body>
+</html>

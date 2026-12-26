@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OJAN Store | Produk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2>OJAN<span>STORE.</span></h2>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="produk.html" class="active">Produk</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="page-title">
+    <h1>Produk Kami</h1>
+    <p>Temukan produk fashion favoritmu.</p>
+</section>
+
+<!-- DAFTAR PRODUK -->
+<section class="products">
+
+    <div class="product-card">
+        <img src="IMAGE/KAOS RACING.jpg" alt="Kaos RACING">
+        <div class="product-info">
+            <p>Fashion</p>
+            <h3>Kaos RACING</h3>
+            <h4>Rp100.000</h4>
+            <button class="btn" onclick="tambahKeranjang('Kaos Design',100000)">
+                Tambah ke Keranjang
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <img src="IMAGE/HODIE PRIA.jpg" alt="Hoodie Pria">
+        <div class="product-info">
+            <p>Fashion</p>
+            <h3>Hoodie Pria</h3>
+            <h4>Rp300.000</h4>
+            <button class="btn" onclick="tambahKeranjang('Hoodie Pria',300000)">
+                Tambah ke Keranjang
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <img src="IMAGE/CELANA PRIA STYLE.jpg" alt="Celana Panjang style">
+        <div class="product-info">
+            <p>Fashion</p>
+            <h3>Celana Panjang Style</h3>
+            <h4>Rp150.000</h4>
+            <button class="btn" onclick="tambahKeranjang('Celana Panjang Style',150000)">
+                Tambah ke Keranjang
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <img src="IMAGE/TOPI PRIA.jpg" alt="Topi Pria">
+        <div class="product-info">
+            <p>Fashion</p>
+            <h3>Topi Pria</h3>
+            <h4>Rp180.000</h4>
+            <button class="btn" onclick="tambahKeranjang('Topi Pria Gond es',180000)">
+                Tambah ke Keranjang
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <img src="IMAGE/SEPATU.jpg" alt="Sepatu adidas">
+        <div class="product-info">
+            <p>Fashion</p>
+            <h3>Sepatu adidas</h3>
+            <h4>Rp250.000</h4>
+            <button class="btn" onclick="tambahKeranjang('Sepatu Jordan',250000)">
+                Tambah ke Keranjang
+            </button>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <img src="IMAGE/AWM.jpg" alt="SNIPER AWM">
+        <div class="product-info">
+            <p>Aksesoris</p>
+            <h3>SNIPER AWM</h3>
+            <h4>Rp200.000</h4>
+            <button class="btn" onclick="tambahKeranjang('Tas Pria',200000)">
+                Tambah ke Keranjang
+            </button>
+        </div>
+    </div>
+
+</section>
+
+<!-- KERANJANG -->
+<section class="cart-section" id="keranjang">
+
+    <h2>Keranjang Belanja</h2>
+    <p class="cart-subtitle">Periksa produk pilihanmu sebelum membeli.</p>
+
+    <div id="daftarKeranjang"></div>
+
+    <div class="cart-total">
+        <h3>Total Belanja</h3>
+        <h3 id="totalHarga">Rp0</h3>
+    </div>
+
+    <!-- CHECKOUT -->
+    <div class="checkout-form">
+
+        <h2>Informasi Pembeli</h2>
+
+        <label for="namaPembeli">Nama Lengkap</label>
+        <input type="text" id="namaPembeli" placeholder="Nama lengkap">
+
+        <label for="alamatPembeli">Alamat Pengiriman</label>
+        <textarea id="alamatPembeli" placeholder="Alamat lengkap"></textarea>
+
+        <label for="catatanPembeli">Catatan Pesanan</label>
+        <textarea id="catatanPembeli" placeholder="Catatan tambahan (opsional)"></textarea>
+
+        <button class="btn btn-checkout" onclick="checkout()">
+            Checkout via WhatsApp
+        </button>
+
+    </div>
+
+</section>
+
+<footer>
+    <h3>OJAN<span>STORE.</span></h3>
+    <p>Style Your Day, Every Day.</p>
+    <p>&copy; 2026 OJAN Store.</p>
+</footer>
+
+<script>
+const nomorWhatsApp = "6281234567890";
+
+let keranjang = JSON.parse(
+    localStorage.getItem("keranjangVIL") || "[]"
+);
+
+function formatRupiah(angka) {
+    return "Rp" + angka.toLocaleString("id-ID");
+}
+
+function simpanKeranjang() {
+    localStorage.setItem("keranjangVIL", JSON.stringify(keranjang));
+}
+
+function tambahKeranjang(nama, harga) {
+    let produkAda = keranjang.find(item => item.nama === nama);
+
+    if (produkAda) {
+        produkAda.jumlah++;
+    } else {
+        keranjang.push({
+            nama: nama,
+            harga: harga,
+            jumlah: 1
+        });
+    }
+
+    simpanKeranjang();
+    tampilkanKeranjang();
+    alert(nama + " berhasil ditambahkan ke keranjang!");
+}
+
+function ubahJumlah(index, perubahan) {
+    keranjang[index].jumlah += perubahan;
+
+    if (keranjang[index].jumlah <= 0) {
+        keranjang.splice(index, 1);
+    }
+
+    simpanKeranjang();
+    tampilkanKeranjang();
+}
+
+function hapusProduk(index) {
+    keranjang.splice(index, 1);
+    simpanKeranjang();
+    tampilkanKeranjang();
+}
+
+function tampilkanKeranjang() {
+    const daftar = document.getElementById("daftarKeranjang");
+    const totalElement = document.getElementById("totalHarga");
+
+    daftar.innerHTML = "";
+
+    if (keranjang.length === 0) {
+        daftar.innerHTML =
+            '<p class="keranjang-kosong">Keranjang masih kosong.</p>';
+    }
+
+    let total = 0;
+
+    keranjang.forEach((item, index) => {
+        total += item.harga * item.jumlah;
+
+        const baris = document.createElement("div");
+        baris.className = "cart-item";
+
+        const informasi = document.createElement("div");
+        informasi.className = "cart-item-info";
+
+        const nama = document.createElement("h3");
+        nama.textContent = item.nama;
+
+        const harga = document.createElement("p");
+        harga.textContent = formatRupiah(item.harga);
+
+        informasi.append(nama, harga);
+
+        const kontrol = document.createElement("div");
+        kontrol.className = "cart-controls";
+
+        const kurang = document.createElement("button");
+        kurang.textContent = "-";
+        kurang.onclick = () => ubahJumlah(index, -1);
+
+        const jumlah = document.createElement("span");
+        jumlah.textContent = item.jumlah;
+
+        const tambah = document.createElement("button");
+        tambah.textContent = "+";
+        tambah.onclick = () => ubahJumlah(index, 1);
+
+        const hapus = document.createElement("button");
+        hapus.textContent = "Hapus";
+        hapus.className = "hapus-cart";
+        hapus.onclick = () => hapusProduk(index);
+
+        kontrol.append(kurang, jumlah, tambah, hapus);
+        baris.append(informasi, kontrol);
+        daftar.appendChild(baris);
+    });
+
+    totalElement.textContent = formatRupiah(total);
+}
+
+function checkout() {
+    if (keranjang.length === 0) {
+        alert("Keranjang masih kosong!");
+        return;
+    }
+
+    const nama = document.getElementById("namaPembeli").value.trim();
+    const alamat = document.getElementById("alamatPembeli").value.trim();
+    const catatan = document.getElementById("catatanPembeli").value.trim();
+
+    if (!nama || !alamat) {
+        alert("Isi nama dan alamat terlebih dahulu!");
+        return;
+    }
+
+    if (!/^62\d{8,13}$/.test(nomorWhatsApp)) {
+        alert("Ganti nomor WhatsApp toko pada kode terlebih dahulu!");
+        return;
+    }
+
+    let total = 0;
+    let pesan = "HALO VIL STORE, SAYA INGIN MEMESAN:\n\n";
+
+    pesan += "Nama: " + nama + "\n";
+    pesan += "Alamat: " + alamat + "\n\n";
+    pesan += "DAFTAR PESANAN:\n";
+
+    keranjang.forEach((item, index) => {
+        const subtotal = item.harga * item.jumlah;
+        total += subtotal;
+
+        pesan += (index + 1) + ". " + item.nama + "\n";
+        pesan += "Jumlah: " + item.jumlah + "\n";
+        pesan += "Subtotal: " + formatRupiah(subtotal) + "\n\n";
+    });
+
+    pesan += "TOTAL: " + formatRupiah(total);
+
+    if (catatan) {
+        pesan += "\nCatatan: " + catatan;
+    }
+
+    pesan += "\n\nMohon konfirmasi pesanan saya. Terima kasih.";
+
+    const url = "https://wa.me/" + nomorWhatsApp +
+        "?text=" + encodeURIComponent(pesan);
+
+    window.open(url, "_blank");
+}
+
+tampilkanKeranjang();
+</script>
+
+</body>
+</html>
